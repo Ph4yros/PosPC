@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="pos.controller.CustomerSalesController" spacing="10">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+
+    <Label fx:id="customerNameLabel" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="15">
+        <Label text="Toplam Borç:"/>
+        <Label fx:id="totalDebtLabel" style="-fx-text-fill: red;"/>
+    </HBox>
+
+    <Label text="Satışlar:" style="-fx-font-weight: bold;"/>
+
+    <TableView fx:id="salesTable" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="dateColumn" text="Tarih" prefWidth="150"/>
+            <TableColumn fx:id="totalColumn" text="Toplam Tutar" prefWidth="120"/>
+            <TableColumn fx:id="paidColumn" text="Ödenen" prefWidth="100"/>
+            <TableColumn fx:id="balanceColumn" text="Kalan Borç" prefWidth="100"/>
+            <TableColumn fx:id="openInvoiceColumn" text="Fatura" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <Label text="Satış İçeriği:" style="-fx-font-weight: bold;"/>
+
+    <TableView fx:id="saleItemsTable" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="productNameColumn" text="Ürün" prefWidth="150"/>
+            <TableColumn fx:id="quantityColumn" text="Adet" prefWidth="100"/>
+            <TableColumn fx:id="unitPriceColumn" text="Birim Fiyat" prefWidth="100"/>
+            <TableColumn fx:id="totalPriceColumn" text="Toplam" prefWidth="100"/>
+            <TableColumn fx:id="discountColumn" text="İskonto" prefWidth="100"/>
+        </columns>
+    </TableView>
+    <Button text="Seçili Satışı Kapat" onAction="#handleClearSaleDebt" />
+
+</VBox>

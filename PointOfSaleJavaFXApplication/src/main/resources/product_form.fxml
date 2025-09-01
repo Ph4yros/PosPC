@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="pos.controller.ProductFormController"
+      spacing="10" alignment="CENTER">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox spacing="10">
+        <Label text="Barkod:"/>
+        <TextField fx:id="barcodeField" promptText="Barkod girin"/>
+        <Button fx:id="searchButtonForBarcode" text="Sorgula"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Label text="Ürün Adı:"/>
+        <TextField fx:id="nameField"/>
+        <Button fx:id="searchButtonForName" text="Sorgula"/>
+    </HBox>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Fiyat:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="priceField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Stok:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="stockField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Alış Fiyatı:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="purchasePriceField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Birim:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="unitField" GridPane.rowIndex="3" GridPane.columnIndex="1" promptText="Seçin">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="adet"/>
+                    <String fx:value="kg"/>
+                    <String fx:value="lt"/>
+                    <String fx:value="paket"/>
+                    <String fx:value="kutu"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="KDV (%):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="vatField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="saveButton" text="Kaydet" />
+        <Button text="Temizle" onAction="#handleClear" />
+    </HBox>
+</VBox>

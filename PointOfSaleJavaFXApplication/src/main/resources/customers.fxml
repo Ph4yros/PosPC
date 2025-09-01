@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="pos.controller.CustomersController">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10" />
+            </padding>
+            <HBox spacing="10">
+                <TextField fx:id="nameField" promptText="Müşteri Adı" />
+                <TextField fx:id="phoneField" promptText="Telefon" />
+                <TextField fx:id="debtField" promptText="Borç" />
+                <Button text="Ekle" onAction="#handleAddCustomer" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="customerTable" prefHeight="300">
+            <columns>
+                <TableColumn fx:id="nameColumn" text="Ad Soyad" prefWidth="200"/>
+                <TableColumn fx:id="phoneColumn" text="Telefon" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Button text="Sil" onAction="#handleDeleteCustomer"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

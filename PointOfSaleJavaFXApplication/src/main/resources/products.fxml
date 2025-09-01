@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="pos.controller.ProductsController"
+            fx:id="mainPane">
+
+    <top>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <TextField fx:id="searchField" promptText="Ürün Ara..." HBox.hgrow="ALWAYS"/>
+            <Button text="Ara" onAction="#handleSearch"/>
+            <Button text="Yeni Ürün Ekle/Güncelle" onAction="#handleGoToAddUpdate"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="productTable" prefHeight="400" prefWidth="600">
+            <columns>
+                <TableColumn fx:id="barcodeColumn" text="Barkod" prefWidth="150"/>
+                <TableColumn fx:id="nameColumn" text="Ürün Adı" prefWidth="250"/>
+                <TableColumn fx:id="purchasePriceColumn" text="Alış Fiyatı" prefWidth="100"/>
+                <TableColumn fx:id="priceColumn" text="Fiyat" prefWidth="100"/>
+                <TableColumn fx:id="stockColumn" text="Stok" prefWidth="100"/>
+                <TableColumn fx:id="unitColumn" text="Birim" prefWidth="100"/>
+                <TableColumn fx:id="vatColumn" text="KDV" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Button text="Sil" onAction="#handleDelete" />
+            <Button text="Excel İle Ürün Ekle" onAction="#handleImportExcel" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

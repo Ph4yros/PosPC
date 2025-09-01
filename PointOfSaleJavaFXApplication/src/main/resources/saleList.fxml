@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="pos.controller.SalesListController" prefWidth="800" prefHeight="600">
+
+    <top>
+        <Label text="Satış Listesi" style="-fx-font-size: 18; -fx-padding: 10;" />
+
+    </top>
+
+    <center>
+        <TableView fx:id="salesTable">
+            <columns>
+                <TableColumn fx:id="idColumn" text="Satış ID" prefWidth="100"/>
+                <TableColumn fx:id="customerColumn" text="Müşteri" prefWidth="150"/>
+                <TableColumn fx:id="totalColumn" text="Toplam Tutar" prefWidth="150"/>
+                <TableColumn fx:id="paidColumn" text="Ödenen Tutar" prefWidth="150"/>
+                <TableColumn fx:id="totalDiscountColumn" text="Toplam İskonto" prefWidth="150"/>
+                <TableColumn fx:id="dateColumn" text="Tarih" prefWidth="150"/>
+                <TableColumn fx:id="paymentColumn" text="Ödeme Yöntemi" prefWidth="150"/>
+                <TableColumn fx:id="invoiceColumn" text="Fatura" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="5" >
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Satış Detayları:" style="-fx-font-weight: bold;" />
+            <TableView fx:id="saleItemsTable">
+                <columns>
+                    <TableColumn fx:id="productNameColumn" text="Ürün" prefWidth="200"/>
+                    <TableColumn fx:id="quantityColumn" text="Adet" prefWidth="100"/>
+                    <TableColumn fx:id="priceColumn" text="Fiyat" prefWidth="100"/>
+                    <TableColumn fx:id="discountColumn" text="İskonto" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </bottom>
+
+</BorderPane>

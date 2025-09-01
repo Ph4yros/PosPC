@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="pos.controller.SalesController">
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20" />
+            </padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Ürün Ara:" />
+                <TextField fx:id="productNameField" promptText="Ürün adı girin" prefWidth="300"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+                <CheckBox fx:id="printInvoiceCheckBox" text="Faturayı Yazdır" selected="false"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Miktar:" />
+                <TextField fx:id="quantityField" promptText="Adet" prefWidth="80"/>
+                <Button text="Sepete Ekle" onAction="#handleAddProduct"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Müşteri:" />
+                <ComboBox fx:id="customerComboBox" promptText="Müşteri seçin" prefWidth="200"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane>
+            <items>
+                <VBox spacing="5" prefWidth="400" prefHeight="300">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10" />
+                    </padding>
+                    <Label text="Ürünler" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <TableView fx:id="productTable" prefHeight="280">
+                        <columns>
+                            <TableColumn fx:id="barcodeColumn" text="Barkod" prefWidth="200"/>
+                            <TableColumn fx:id="productNameColumn" text="Ürün Adı" prefWidth="200"/>
+                            <TableColumn fx:id="productPriceColumn" text="Fiyat" prefWidth="100"/>
+                            <TableColumn fx:id="productStockColumn" text="Stok" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="5" prefWidth="400" prefHeight="300">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10" />
+                    </padding>
+                    <Label text="Sepet" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <TableView fx:id="cartTable" prefHeight="280">
+                        <columns>
+                            <TableColumn fx:id="nameColumn" text="Ürün" prefWidth="200"/>
+                            <TableColumn fx:id="quantityColumn" text="Miktar" prefWidth="100"/>
+                            <TableColumn fx:id="priceColumn" text="Fiyat" prefWidth="100"/>
+                            <TableColumn fx:id="amountColumn" text="Tutar" prefWidth="100"/>
+                            <TableColumn fx:id="productDiscountColumn" text="İskonto" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+
+
+    <bottom>
+        <VBox spacing="10">
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <padding>
+                    <Insets top="10" right="20" bottom="0" left="20" />
+                </padding>
+                <Label text="Ödenen Tutar:" />
+                <TextField fx:id="paidAmountField" promptText="Sepet Tutarı" prefWidth="100"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <padding>
+                    <Insets top="0" right="20" bottom="0" left="20" />
+                </padding>
+                <Label text="İskonto Türü:" />
+                <ComboBox fx:id="discountTypeComboBox" prefWidth="100">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="%" />
+                            <String fx:value="TL" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+                <Label text="İskonto:" />
+                <TextField fx:id="discountField" promptText="İskonto girin" prefWidth="100"/>
+            </HBox>
+
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets top="10" right="20" bottom="10" left="20" />
+                    </padding>
+                    <Button text="İade Et" />
+                </HBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Ödeme Yöntemi:" />
+                <ComboBox fx:id="paymentMethodComboBox" prefWidth="120">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Nakit" />
+                            <String fx:value="POS" />
+                            <String fx:value="Açık Hesap" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+                <Label text="Toplam:" />
+                <Label fx:id="totalLabel" text="₺0.00" style="-fx-font-weight: bold;" />
+                <Button text="Satışı Tamamla" onAction="#handleCompleteSale" />
+                <padding>
+                    <Insets top="0" right="20" bottom="20" left="20" />
+                </padding>
+            </HBox>
+        </VBox>
+    </bottom>
+
+
+</BorderPane>
